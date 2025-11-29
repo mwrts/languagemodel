@@ -1,0 +1,5 @@
+{
+  "name": "LanguageModel",
+  "description": "An AI-powered language learning tool that helps you read, segment, and track vocabulary in Spanish, French, Japanese, and Chinese.",
+  "requestFramePermissions": []
+}

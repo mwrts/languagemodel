@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LanguageModel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Nunito', 'sans-serif'],
+              serif: ['Lora', 'serif'],
+            },
+            colors: {
+              slate: {
+                950: '#020617', // Main Dark BG
+                900: '#0f172a', // Sidebar/Panel Dark
+                800: '#1e293b', // Card Dark
+                700: '#334155', // Borders
+                400: '#94a3b8', // Secondary Text
+                200: '#e2e8f0', // Primary Text
+              },
+              bg: {
+                DEFAULT: '#F7F3ED',
+                50: '#FDFBF7',
+                100: '#F7F3ED',
+                200: '#EAE4D9',
+              },
+              brand: {
+                50: '#F0F4F8',
+                100: '#E1E9F0',
+                200: '#C4D4E3',
+                300: '#A6BED5',
+                400: '#89A9C6',
+                500: '#7696B7', // Main Accent (Blueish)
+                600: '#5E7D9B',
+                700: '#48627C',
+                800: '#34495E',
+                900: '#212F3D',
+                darkBlue: '#4A6580', // Light Mode Primary Text
+              },
+              earth: {
+                50: '#F9F6F3',
+                100: '#F2EBE5',
+                200: '#E5D6C6',
+                300: '#D7C2A8',
+                400: '#C9AE8A',
+                500: '#A68A6F', // Other Accent (Brownish)
+                600: '#8C735B',
+                700: '#705C48',
+                800: '#554636',
+                900: '#3B3025',
+              }
+            },
+            animation: {
+              'fadeIn': 'fadeIn 0.5s ease-out forwards',
+              'fadeInUp': 'fadeInUp 0.6s ease-out forwards',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+      /* Custom Scrollbar for the whole app */
+      ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent; 
+        border-radius: 5px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #D7C2A8; 
+        border-radius: 5px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        background: #475569; /* Slate 600 */
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #A68A6F; 
+      }
+      .dark ::-webkit-scrollbar-thumb:hover {
+        background: #64748b; 
+      }
+
+      /* Utility to hide scrollbar if needed */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      
+      /* Markdown Styles for Chat */
+      .prose table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 1rem;
+        font-size: 0.875rem;
+      }
+      .prose th {
+        background-color: #F2EBE5;
+        font-weight: 600;
+        text-align: left;
+        padding: 0.5rem;
+        border: 1px solid #E5D6C6;
+      }
+      .dark .prose th {
+        background-color: #1e293b;
+        border-color: #334155;
+        color: #e2e8f0;
+      }
+      .prose td {
+        padding: 0.5rem;
+        border: 1px solid #E5D6C6;
+      }
+      .dark .prose td {
+        border-color: #334155;
+        color: #94a3b8;
+      }
+      .prose strong {
+        font-weight: 700;
+        color: #4A6580;
+      }
+      .dark .prose strong {
+        color: #e2e8f0;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "marked": "https://aistudiocdn.com/marked@12.0.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
